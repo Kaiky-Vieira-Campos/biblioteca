@@ -19,6 +19,6 @@ class leitor:
 
     def preco_final(self) -> float:
         if self.tipo == 1:
-            return 0 .0
+            return 0.0
         desconto = self.preco * (self.desconto_percentual/100)
         return round(self.preco - desconto, 2)

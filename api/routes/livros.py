@@ -41,4 +41,4 @@ def get_preco_final(codigo: int):
     livro = buscar_livro(codigo)
     if not livro:
         raise HTTPException(status_code='404', detail="livro nao encontrado")
-    return ("codigo": livro.codigo, "titulo": livro.titulo, "preco_final": livro_preco_final())
+    return {"codigo": livro.codigo, "titulo": livro.titulo, "preco_final": livro_preco_final()}
