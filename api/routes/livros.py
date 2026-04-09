@@ -32,4 +32,13 @@ def get_livro(codigo: str):
 def put_preco_livro(codigo: int, data: AlterarPrecoInput):
     livro = alterar_preco_livro(codigo, data.preco)
     if not livro:
-        raise HTTPException(status_code='404')
+        raise HTTPException(status_code='404', detail="livro nao encontrado")
+    return livro
+
+
+@router.get("/{codigo}/preco-final")
+def get_preco_final(codigo: int):
+    livro = buscar_livro(codigo)
+    if not livro:
+        raise HTTPException(status_code='404', detail="livro nao encontrado")
+    return ("codigo": livro.codigo, "titulo": livro.titulo, "preco_final": livro_preco_final())
